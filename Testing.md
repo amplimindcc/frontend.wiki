@@ -1,8 +1,8 @@
 # Tools and Packages
-* **Vitest**: Testing framework for Vite projects.
-* **jsdom**: JavaScript implementation of DOM that emulates the browser environment for vitest
-* **React Testing Library**: For testing React components.
-* **User Event**: Part of the React Testing Library that simulates user interaction
+* **[Vitest](https://vitest.dev/)**: Testing framework for Vite projects.
+* **[jsdom](https://github.com/jsdom/jsdom)**: JavaScript implementation of DOM that emulates the browser environment for vitest
+* **[React Testing Library](https://testing-library.com/)**: For testing React components.
+* **[User Event](https://testing-library.com/docs/user-event/intro)**: Part of the React Testing Library that simulates user interaction
 
 # Configuration
 * **vite.config.ts**: configure Vitest
