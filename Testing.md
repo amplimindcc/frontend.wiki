@@ -24,12 +24,12 @@ npm run test
 
 # Structure
 ## Test Files
-Test files can be found in the corresponding folder. For example tests for the login page are located in the ``Login.test.jsx`` file under ``./src/pages/Login``.
+Test files are of structure ``*.test.jsx`` and can be found in the corresponding page/component folders. For example test cases for the login page are located in the ``Login.test.jsx`` file under ``./src/pages/Login``.
 
 ## API Mocks
 API mocks are located in ``./mocks/api.ts`` and served with ``./mocks/server.ts``. The server file ``server.ts`` is imported inside of ``testSetup.ts`` and will be execute before each complete test run (``npm run test``). Furthermore the server handlers will be reset after each single test case. This reset is useful in case of any API handler overrides inside the test cases (more about handler override below).
 
-### Creating and Maintaining Mocks
+### Creating and Maintaining API Mocks
 Mocks inside ``./mocks/api.ts`` are global and will be called by default from the frontend if needed.
 Global handlers only support one API response at a time. For this reason you can not register the same handler (same HTTP type and route) twice with a different responses.
 
@@ -59,3 +59,7 @@ http.post(`${baseURL}/v1/auth/login`, () => {
 })
 ```
 The second handler is identical in HTTP type and route, therefore it will override the first handler.
+
+### Overriding API Mocks
+Overriding should be used to the test frontend against alternative response types that could not be defined in the global ``./mocks/api.ts`` file (no duplicate handlers). Overriding is done by importing the server in the specific testfile itself and redefining the needed handlers. 
+Example 1: ``Login.test.jsx``
