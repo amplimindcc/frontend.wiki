@@ -7,3 +7,16 @@
 # Configuration
 * **vite.config.ts**: configure Vitest
 * **testSetup.ts**: global setup for tests
+* **package.json**: test related scripts
+* **pipeline.yml**: further information [CI pipeline](/)
+
+# Setup
+Install dependencies
+```
+npm run install
+```
+
+# Run tests
+```
+npm run test
+```
