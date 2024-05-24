@@ -26,7 +26,7 @@ npm run test
 ## Test Files
 Test files are of structure ``*.test.jsx`` and can be found in the corresponding page/component folders. For example test cases for the login page are located in the ``Login.test.jsx`` file under ``./src/pages/Login``.
 
-When testing pages it is necessary to import all component that it relies.
+When testing pages it is necessary to import all components that it is reliant on.
 
 **Example**:
 
@@ -116,6 +116,29 @@ Override handler in ``Login.test.jsx``:
 
         // ...
     });
+```
+
+## Mocking the Browser Language
+In most of the test files you will find yourself searching for text snippets. Because the whole Project uses internationalization, you will first need to mock the browser language that is grabbed by the `<LangProvider>` component. You can achieve this by setting the according property in the navigator like this:
+```jsx
+    Object.defineProperty(navigator, 'language', {
+        value: 'en',
+        configurable: true,
+    });
+``` 
+This block is best used in the `beforeEach()` loop so **every** test case uses the mocked navigator.
+
+## Mocking URL params
+In some of the tested pages require URL parameters like tokens to be provided. The best approach to mock these is by using `<MemoryRouter>` instead of the normal `<BrowserRouter>` in the render function like this:
+```jsx
+    <MemoryRouter initialEntries={[`/path/${token}`]}>
+        <Routes>
+            <Route
+                path="/path/:token"
+                element={<TestedPage />}
+            />
+        </Routes>
+    </MemoryRouter>
 ```
 
 ***
