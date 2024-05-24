@@ -1,6 +1,6 @@
 # Tools and Packages
 * **[Vitest](https://vitest.dev/)**: Testing framework for Vite projects.
-* **[jsdom](https://github.com/jsdom/jsdom)**: JavaScript implementation of DOM that emulates the browser environment for vitest
+* **[jsdom](https://github.com/jsdom/jsdom)**: JavaScript implementation of DOM that emulates the browser environment for Vitest
 * **[React Testing Library](https://testing-library.com/)**: For testing React components.
 * **[User Event](https://testing-library.com/docs/user-event/intro)**: Part of the React Testing Library that simulates user interaction
 * **[Mock Service Worker](https://mswjs.io/)**: Mocking backend API calls
@@ -8,17 +8,17 @@
 <br/><br/>
 
 # Configuration
-* **vite.config.ts**: configure Vitest
-* **testSetup.ts**: global setup for tests
-* **package.json**: test related scripts
-* **pipeline.yml**: further information [CI pipeline](/)
+* **vite.config.ts**: Configure Vitest
+* **testSetup.ts**: Global setup for tests
+* **package.json**: Test related scripts
+* **pipeline.yml**: Further information on [CI pipeline](/)
 
 <br/><br/>
 
 # Setup
 Install dependencies
 ```
-npm run install
+npm install
 ```
 
 <br/><br/>
@@ -32,9 +32,9 @@ npm run test
 
 # Structure
 ## Test Files
-Test files are of structure ``*.test.jsx`` and can be found in the corresponding page/component folders. For example test cases for the login page are located in the ``Login.test.jsx`` file under ``./src/pages/Login``.
+Test files follow the structure ``*.test.jsx`` and can be found in the corresponding page/component folders. For example, test cases for the login page are located in the ``Login.test.jsx`` file under ``./src/pages/Login``.
 
-When testing pages it is necessary to import all components that it is reliant on.
+When testing pages, it is necessary to import all components that it is reliant on.
 
 **Example**:
 
@@ -57,11 +57,11 @@ This rendering structure is applied to all pages. ``<AuthProvider>`` enables ren
 <br/>
 
 ## API Mocks
-API mocks are located in ``./mocks/api.ts`` and served with ``./mocks/server.ts``. The server file ``server.ts`` is imported inside of ``testSetup.ts`` and will be execute before each complete test run (``npm run test``). Furthermore the server handlers will be reset after each single test case. This reset is useful in case of any API handler overrides inside the test cases (more about handler override below).
+API mocks are located in ``./mocks/api.ts`` and served with ``./mocks/server.ts``. The server file ``server.ts`` is imported inside of ``testSetup.ts`` and will be executed before each complete test run (``npm run test``). Furthermore the server handlers will be reset after each single test case. This reset is useful in case of any API handler overrides inside the test cases (more about handler override below).
 
 ### Creating and Maintaining API Mocks
 Mocks inside ``./mocks/api.ts`` are global and will be called by default from the frontend if needed.
-Global handlers only support one API response at a time. For this reason you can not register the same handler (same HTTP type and route) twice with a different responses.
+Global handlers only support one API response at a time. For this reason you cannot register the same handler (same HTTP type and route) twice with a different responses.
 
 **Example**:
 
@@ -93,7 +93,7 @@ export const handlers = [
     })
 ];
 ```
-The second handler is identical in HTTP type and route, therefore it will override the first handler.
+The second handler is identical in HTTP type and route, therefore it overrides the first handler.
 
 ### Override API Mocks
 Overriding should be used to test frontend against alternative response types that could not be defined in the global ``./mocks/api.ts`` file (no duplicate handlers). Overriding is done by importing the server in the page/component testfile itself and redefining the needed handlers with ``server.use()``. 
@@ -130,7 +130,7 @@ Override handler in ``Login.test.jsx``:
 <br/>
 
 ## Mocking the Browser Language
-In most of the test files you will find yourself searching for text snippets. Because the whole Project uses internationalization, you will first need to mock the browser language that is grabbed by the `<LangProvider>` component. You can achieve this by setting the according property in the navigator like this:
+In most of the test files you will find yourself searching for text snippets. Because the whole project uses internationalization, you will first need to mock the browser language that is grabbed by the `<LangProvider>` component. You can achieve this by setting the according property in the navigator like this:
 ```jsx
     Object.defineProperty(navigator, 'language', {
         value: 'en',
@@ -157,7 +157,7 @@ Some of the tested pages require URL parameters like tokens to be provided. The 
 <br/>
 
 ## Mocking setTimeout()
-If you need to mock a `setTimeout()` you can achieve this by using:
+If you need to mock a `setTimeout()`, you can achieve this by using:
 ```javascript
     vi.useFakeTimers();
     vi.advanceTimersByTime(ms);
