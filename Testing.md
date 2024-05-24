@@ -26,6 +26,27 @@ npm run test
 ## Test Files
 Test files are of structure ``*.test.jsx`` and can be found in the corresponding page/component folders. For example test cases for the login page are located in the ``Login.test.jsx`` file under ``./src/pages/Login``.
 
+When testing pages it is necessary to import all component that it relies.
+
+**Example**:
+
+```jsx
+render(
+    <>
+        <AuthProvider>
+            <LangProvider>
+                <Router>
+                    <ProjectStart /> // actual page that we test
+                </Router>
+                <ToastContainer />
+            </LangProvider>
+        </AuthProvider>
+    </>
+);
+```
+This rendering structure is applied to all pages. ``AuthProvider`` enables rendering and access to route protected pages. ``LangProvider`` gives the text to the components. ``ToastContainer`` returns/display needed responses we have to test against sometimes. ``Router`` is needed since ``App.tsx`` is based on route structure and we make use of ``useNavigate()`` hook in all components.
+
+
 ## API Mocks
 API mocks are located in ``./mocks/api.ts`` and served with ``./mocks/server.ts``. The server file ``server.ts`` is imported inside of ``testSetup.ts`` and will be execute before each complete test run (``npm run test``). Furthermore the server handlers will be reset after each single test case. This reset is useful in case of any API handler overrides inside the test cases (more about handler override below).
 
@@ -82,7 +103,7 @@ export const handlers = [
 ```
 
 Override handler in ``Login.test.jsx``:
-```javascript
+```jsx
     test('unsuccessful login', async () => {
         server.use(
             // overrides handler in ./mocks/api.ts
