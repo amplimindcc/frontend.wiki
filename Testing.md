@@ -141,6 +141,19 @@ In some of the tested pages require URL parameters like tokens to be provided. T
     </MemoryRouter>
 ```
 
+## Mocking setTimeout()
+If you need to mock a `setTimeout()` you can achieve this by using:
+```javascript
+    vi.useFakeTimers();
+    vi.advanceTimersByTime(ms);
+```
+If you want to clear the mocked timers you can then use
+```javascript
+    vi.clearAllTimers();
+    vi.useRealTimers();
+```
+
+
 ***
 
 _Questions regarding testing: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic ](https://github.com/MysterionAutotronic)_
