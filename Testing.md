@@ -117,3 +117,7 @@ Override handler in ``Login.test.jsx``:
         // ...
     });
 ```
+
+***
+
+_Questions regarding testing: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic ](https://github.com/MysterionAutotronic)_
