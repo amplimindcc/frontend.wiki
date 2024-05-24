@@ -44,7 +44,7 @@ render(
     </>
 );
 ```
-This rendering structure is applied to all pages. ``AuthProvider`` enables rendering and access to route protected pages. ``LangProvider`` gives the text to the components. ``ToastContainer`` returns/display needed responses we have to test against sometimes. ``Router`` is needed since ``App.tsx`` is based on route structure and we make use of ``useNavigate()`` hook in all components.
+This rendering structure is applied to all pages. ``<AuthProvider>`` enables rendering and access to route protected pages. ``<LangProvider>`` gives the text to the components. ``<ToastContainer>`` returns/display needed responses we have to test against sometimes. ``<Router>`` is needed since ``App.tsx`` is based on route structure and we make use of ``useNavigate()`` hook in all components.
 
 
 ## API Mocks
@@ -66,7 +66,7 @@ export const handlers = [
     })
 ];
 ```
-We cannot define the same handler with a different response type like this:
+We cannot define the same handler with a different response type:
 ```javascript
 export const handlers = [
     // will be overridden
@@ -87,7 +87,7 @@ export const handlers = [
 The second handler is identical in HTTP type and route, therefore it will override the first handler.
 
 ### Override API Mocks
-Overriding should be used to the test frontend against alternative response types that could not be defined in the global ``./mocks/api.ts`` file (no duplicate handlers). Overriding is done by importing the server in the page/component testfile itself and redefining the needed handlers with ``server.use()``. 
+Overriding should be used to test frontend against alternative response types that could not be defined in the global ``./mocks/api.ts`` file (no duplicate handlers). Overriding is done by importing the server in the page/component testfile itself and redefining the needed handlers with ``server.use()``. 
 
 **Example**:
 
@@ -129,7 +129,7 @@ In most of the test files you will find yourself searching for text snippets. Be
 This block is best used in the `beforeEach()` loop so **every** test case uses the mocked navigator.
 
 ## Mocking URL params
-In some of the tested pages require URL parameters like tokens to be provided. The best approach to mock these is by using `<MemoryRouter>` instead of the normal `<BrowserRouter>` in the render function like this:
+Some of the tested pages require URL parameters like tokens to be provided. The best approach to mock these is by using `<MemoryRouter>` instead of the normal `<BrowserRouter>` in the render function:
 ```jsx
     <MemoryRouter initialEntries={[`/path/${token}`]}>
         <Routes>
