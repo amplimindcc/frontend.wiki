@@ -33,33 +33,66 @@ API mocks are located in ``./mocks/api.ts`` and served with ``./mocks/server.ts`
 Mocks inside ``./mocks/api.ts`` are global and will be called by default from the frontend if needed.
 Global handlers only support one API response at a time. For this reason you can not register the same handler (same HTTP type and route) twice with a different responses.
 
-Example:
+**Example**:
+
 ``./mocks/api.ts`` contains following handler:
 ```javascript
-http.post(`${baseURL}/v1/auth/login`, () => {
+export const handlers = [
+    http.post(`${baseURL}/v1/auth/login`, () => {
         return new HttpResponse(null, {
-        status: StatusCodes.OK,
-    });
-})
+            status: StatusCodes.OK,
+        });
+    })
+];
 ```
 We cannot define the same handler with a different response type like this:
 ```javascript
-// will be overwritten
-http.post(`${baseURL}/v1/auth/login`, () => {
+export const handlers = [
+    // will be overridden
+    http.post(`${baseURL}/v1/auth/login`, () => {
         return new HttpResponse(null, {
-        status: StatusCodes.OK,
-    });
-}),
+            status: StatusCodes.OK,
+        });
+    }),
 
-// will overwrite
-http.post(`${baseURL}/v1/auth/login`, () => {
+    // will override
+    http.post(`${baseURL}/v1/auth/login`, () => {
         return new HttpResponse(null, {
-        status: StatusCodes.FORBIDDEN,
-    });
-})
+            status: StatusCodes.FORBIDDEN,
+        });
+    })
+];
 ```
 The second handler is identical in HTTP type and route, therefore it will override the first handler.
 
-### Overriding API Mocks
-Overriding should be used to the test frontend against alternative response types that could not be defined in the global ``./mocks/api.ts`` file (no duplicate handlers). Overriding is done by importing the server in the specific testfile itself and redefining the needed handlers. 
-Example 1: ``Login.test.jsx``
+### Override API Mocks
+Overriding should be used to the test frontend against alternative response types that could not be defined in the global ``./mocks/api.ts`` file (no duplicate handlers). Overriding is done by importing the server in the page/component testfile itself and redefining the needed handlers with ``server.use()``. 
+
+**Example**:
+
+``./mocks/api.ts`` contains following handler:
+```javascript
+export const handlers = [
+    http.post(`${baseURL}/v1/auth/login`, () => {
+        return new HttpResponse(null, {
+            status: StatusCodes.OK,
+        });
+    })
+];
+```
+
+Override handler in ``Login.test.jsx``:
+```javascript
+    test('unsuccessful login', async () => {
+        server.use(
+            // overrides handler in ./mocks/api.ts
+            http.post(`${baseURL}/v1/auth/login`, () => {
+                return new HttpResponse(null, {
+                    status: StatusCodes.FORBIDDEN,
+                });
+            })
+        );
+
+        // ...
+    });
+```
