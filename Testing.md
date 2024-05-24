@@ -171,4 +171,4 @@ To clear the mocked timers, you can use:
 
 ***
 
-_Questions regarding testing: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic ](https://github.com/MysterionAutotronic)_
+_Questions regarding testing: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
