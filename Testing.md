@@ -5,11 +5,15 @@
 * **[User Event](https://testing-library.com/docs/user-event/intro)**: Part of the React Testing Library that simulates user interaction
 * **[Mock Service Worker](https://mswjs.io/)**: Mocking backend API calls
 
+<br/><br/>
+
 # Configuration
 * **vite.config.ts**: configure Vitest
 * **testSetup.ts**: global setup for tests
 * **package.json**: test related scripts
 * **pipeline.yml**: further information [CI pipeline](/)
+
+<br/><br/>
 
 # Setup
 Install dependencies
@@ -17,10 +21,14 @@ Install dependencies
 npm run install
 ```
 
+<br/><br/>
+
 # Run Tests
 ```
 npm run test
 ```
+
+<br/><br/>
 
 # Structure
 ## Test Files
@@ -46,6 +54,7 @@ render(
 ```
 This rendering structure is applied to all pages. ``<AuthProvider>`` enables rendering and access to route protected pages. ``<LangProvider>`` gives the text to the components. ``<ToastContainer>`` returns/display needed responses we have to test against sometimes. ``<Router>`` is needed since ``App.tsx`` is based on route structure and we make use of ``useNavigate()`` hook in all components.
 
+<br/>
 
 ## API Mocks
 API mocks are located in ``./mocks/api.ts`` and served with ``./mocks/server.ts``. The server file ``server.ts`` is imported inside of ``testSetup.ts`` and will be execute before each complete test run (``npm run test``). Furthermore the server handlers will be reset after each single test case. This reset is useful in case of any API handler overrides inside the test cases (more about handler override below).
@@ -118,6 +127,8 @@ Override handler in ``Login.test.jsx``:
     });
 ```
 
+<br/>
+
 ## Mocking the Browser Language
 In most of the test files you will find yourself searching for text snippets. Because the whole Project uses internationalization, you will first need to mock the browser language that is grabbed by the `<LangProvider>` component. You can achieve this by setting the according property in the navigator like this:
 ```jsx
@@ -127,6 +138,8 @@ In most of the test files you will find yourself searching for text snippets. Be
     });
 ``` 
 This block is best used in the `beforeEach()` loop so **every** test case uses the mocked navigator.
+
+<br/>
 
 ## Mocking URL params
 Some of the tested pages require URL parameters like tokens to be provided. The best approach to mock these is by using `<MemoryRouter>` instead of the normal `<BrowserRouter>` in the render function:
@@ -140,6 +153,8 @@ Some of the tested pages require URL parameters like tokens to be provided. The 
         </Routes>
     </MemoryRouter>
 ```
+
+<br/>
 
 ## Mocking setTimeout()
 If you need to mock a `setTimeout()` you can achieve this by using:
