@@ -1,9 +1,9 @@
 # Tools and Packages
 * **[Vitest](https://vitest.dev/)**: Testing framework for Vite projects.
-* **[jsdom](https://github.com/jsdom/jsdom)**: JavaScript implementation of DOM that emulates the browser environment for Vitest
+* **[jsdom](https://github.com/jsdom/jsdom)**: JavaScript implementation of the DOM that emulates the browser environment for Vitest
 * **[React Testing Library](https://testing-library.com/)**: For testing React components.
-* **[User Event](https://testing-library.com/docs/user-event/intro)**: Part of the React Testing Library that simulates user interaction
-* **[Mock Service Worker](https://mswjs.io/)**: Mocking backend API calls
+* **[User Event](https://testing-library.com/docs/user-event/intro)**: Part of the React Testing Library that simulates user interactions
+* **[Mock Service Worker](https://mswjs.io/)**: For mocking backend API calls
 
 <br/><br/>
 
@@ -61,7 +61,7 @@ API mocks are located in ``./mocks/api.ts`` and served with ``./mocks/server.ts`
 
 ### Creating and Maintaining API Mocks
 Mocks inside ``./mocks/api.ts`` are global and will be called by default from the frontend if needed.
-Global handlers only support one API response at a time. For this reason you cannot register the same handler (same HTTP type and route) twice with a different responses.
+Global handlers only support one API response at a time. For this reason, you cannot register the same handler (same HTTP type and route) twice with different responses.
 
 **Example**:
 
@@ -162,7 +162,7 @@ If you need to mock a `setTimeout()`, you can achieve this by using:
     vi.useFakeTimers();
     vi.advanceTimersByTime(ms);
 ```
-If you want to clear the mocked timers you can then use
+To clear the mocked timers, you can use:
 ```javascript
     vi.clearAllTimers();
     vi.useRealTimers();
