@@ -8,6 +8,7 @@ Do not touch the `index.scss` or `index.css` file for simple css changes.
 <br/>
 
 For global class based styling (not component based) use `App.scss`.
+
 Example class from `App.scss`:
 ```css
 .center {
