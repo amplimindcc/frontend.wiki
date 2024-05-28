@@ -1,29 +1,26 @@
 # Providers
-`LangProvider.tsx`
+### LangProvider
 
 <br/>
 
-`AuthProvider.tsx`
+### AuthProvider
 
 <br/><br/>
 
 # Wrappers
 
-`ContentWrapper.tsx`
-<br/>
+### ContentWrapper
 * for consistent styling and layout
 
 <br/>
 
-`UserAuthWrapper.tsx`
-<br/>
+### UserAuthWrapper
 * ensures user authentication
 * blocks and reroutes users to login page if not authenticated
 * reroutes admins to the admin page if trying to access user pages
 
 <br/>
 
-`AdminAuthWrapper.tsx`
-<br/>
+### AdminAuthWrapper
 * ensures admin authentication
 * blocks and reroutes users to login page if not authenticated
