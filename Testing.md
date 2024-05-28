@@ -113,18 +113,18 @@ export const handlers = [
 
 Override handler in `.src/pages/Login/Login.test.jsx`:
 ```jsx
-    test('unsuccessful login', async () => {
-        server.use(
-            // overrides handler in ./mocks/api.ts
-            http.post(`${baseURL}/v1/auth/login`, () => {
-                return new HttpResponse(null, {
-                    status: StatusCodes.FORBIDDEN,
-                });
-            })
-        );
+test('unsuccessful login', async () => {
+    server.use(
+        // overrides handler in ./mocks/api.ts
+        http.post(`${baseURL}/v1/auth/login`, () => {
+            return new HttpResponse(null, {
+                status: StatusCodes.FORBIDDEN,
+            });
+        })
+    );
 
-        // ...
-    });
+    // ...
+});
 ```
 
 <br/>
@@ -132,10 +132,10 @@ Override handler in `.src/pages/Login/Login.test.jsx`:
 ## Mocking the Browser Language
 In most of the test files you will find yourself searching for text snippets. Because the whole project uses internationalization, you will first need to mock the browser language that is grabbed by the `<LangProvider>` component. You can achieve this by setting the according property in the navigator like this:
 ```jsx
-    Object.defineProperty(navigator, 'language', {
-        value: 'en',
-        configurable: true,
-    });
+Object.defineProperty(navigator, 'language', {
+    value: 'en',
+    configurable: true,
+});
 ``` 
 This block is best used in the `beforeEach()` loop so **every** test case uses the mocked navigator.
 
@@ -144,14 +144,14 @@ This block is best used in the `beforeEach()` loop so **every** test case uses t
 ## Mocking URL params
 Some of the tested pages require URL parameters like tokens to be provided. The best approach to mock these is by using `<MemoryRouter>` instead of the normal `<BrowserRouter>` in the render function:
 ```jsx
-    <MemoryRouter initialEntries={[`/path/${token}`]}>
-        <Routes>
-            <Route
-                path="/path/:token"
-                element={<TestedPage />}
-            />
-        </Routes>
-    </MemoryRouter>
+<MemoryRouter initialEntries={[`/path/${token}`]}>
+    <Routes>
+        <Route
+            path="/path/:token"
+            element={<TestedPage />}
+        />
+    </Routes>
+</MemoryRouter>
 ```
 
 <br/>
@@ -159,13 +159,13 @@ Some of the tested pages require URL parameters like tokens to be provided. The 
 ## Mocking setTimeout()
 If you need to mock a `setTimeout()`, you can achieve this by using:
 ```javascript
-    vi.useFakeTimers();
-    vi.advanceTimersByTime(ms);
+vi.useFakeTimers();
+vi.advanceTimersByTime(ms);
 ```
 To clear the mocked timers, you can use:
 ```javascript
-    vi.clearAllTimers();
-    vi.useRealTimers();
+vi.clearAllTimers();
+vi.useRealTimers();
 ```
 
 
