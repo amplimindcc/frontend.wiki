@@ -20,7 +20,7 @@ const checkAdmin = async () => {
     return null; // change return type
 };
 ```
-In this case we augmented the user.checkAdmin() function by error handling with a toast display and extracting the need response objected in order to directly return it.
+In this case we augmented the `user.checkAdmin()` function by error handling with a `Toast` and extracting the needed response object in order to directly return it.
 
 <br/><br/>
 
