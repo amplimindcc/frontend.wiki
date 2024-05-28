@@ -21,3 +21,20 @@ const checkAdmin = async () => {
 };
 ```
 In this case we augmented the user.checkAdmin() function by error handling with a toast display and extracting the need response objected in order to directly return it.
+
+<br/><br/>
+
+# Toast
+`./src/services/toast.ts`
+
+<br/><br/>
+
+# Password
+`./src/services/passwordService.ts`
+
+<br/><br/>
+
+# Other Services
+`./src/services/*.ts`
+
+The other services are self-explanatory (e.g. user service for CRUD operations regarding the user model) and the function implementations depend solely on the backend. As mentioned in [serviceHelper](https://github.com/amplimindcc/frontend/wiki/Services#servicehelper) section the requests are kept minimalist as possible and do not implement any data processing or error handling.
