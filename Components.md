@@ -2,6 +2,7 @@
 
 ### ContentWrapper
 `./src/components/ContentWrapper`
+
 * for consistent styling and layout
 
 _Questions regarding ContentWrapper component: [@samuelhertrich](https://github.com/samuelhertrich), [@cwsyth](https://github.com/cwsyth)_
@@ -10,6 +11,7 @@ _Questions regarding ContentWrapper component: [@samuelhertrich](https://github.
 
 ### Context
 `./src/components/Context`
+
 Houses all Context providers used in the project to make state management more efficient and consistent.
 - AGGridLocaleContext stores a key value map with the grid locale
 - AuthenticatedContext stores a boolean with the users authentication status
@@ -23,6 +25,8 @@ _Questions regarding Context components: [@MysterionAutotronic](https://github.c
 <br/><br/>
 
 ### UserAuthWrapper
+`./src/components/UserAuthWrapper`
+
 * ensures user authentication
 * blocks and reroutes users to login page if not authenticated
 * reroutes admins to the admin page if trying to access user pages
@@ -32,6 +36,8 @@ _Questions regarding UserAuthWrapper component: [@cwsyth](https://github.com/cws
 <br/><br/>
 
 ### AdminAuthWrapper
+`./src/components/AdminAuthWrapper`
+
 * ensures admin authentication
 * blocks and reroutes users to login page if not authenticated
 
@@ -42,6 +48,7 @@ _Questions regarding AdminAuthWrapper component: [@MysterionAutotronic](https://
 # Providers
 ### LangProvider
 `./src/components/LangProvider`
+
 * context provider for the i18next locale and the AG Grid locale
 * makes the API call and sets the contexts initially
 * ensures consistent states across the site
@@ -53,6 +60,7 @@ _Questions regarding LangProvider component: [@MysterionAutotronic](https://gith
 
 ### AuthProvider
 `./src/components/AuthProvider`
+
 * context provider for the authenticated context (=valid user) and authorized context (=valid admin)
 * makes the API call and sets the contexts initially
 * ensures consistent states across the site
@@ -64,8 +72,19 @@ _Questions regarding AuthProvider component: [@MysterionAutotronic](https://gith
 
 # Custom Components
 
+## Button
+`./src/components/Button`
+
+A custom button component that features disabled, loading and text props.
+
+_Questions regarding Error component: [@cwsyth](https://github.com/cwsyth)_
+
+<br/><br/>
+
 ## Navigation
 `./src/components/ContentWrapper/Navigation`
+
+The navigation component provides the navigation for the admin _(only visible to admin users)_. Furthermore it displays the current users email address as a link to the logout page and the `LanguageSelector`
 
 _Questions regarding Navigation component: [@samuelhertrich](https://github.com/samuelhertrich), [@MysterionAutotronic](https://github.com/MysterionAutotronic), [@cwsyth](https://github.com/cwsyth), [@ImpyKid](https://github.com/ImpyKid)_
 
@@ -73,6 +92,7 @@ _Questions regarding Navigation component: [@samuelhertrich](https://github.com/
 
 ## Footer
 `./src/components/ContentWrapper/Footer`
+
 The footer shows links to the [amplimind page](https://amplimind.io/), the [imprint](https://amplimind.io/impressum/) and the [GitHub organization](https://github.com/amplimindcc) as well as a license text.
 
 _Questions regarding Footer component: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
@@ -82,12 +102,16 @@ _Questions regarding Footer component: [@MysterionAutotronic](https://github.com
 ## Error
 `./src/components/Error`
 
+Is used to show error messages on forms with red text.
+
 _Questions regarding Error component: [@cwsyth](https://github.com/cwsyth)_
 
 <br/><br/>
 
 ## Language Selector
 `./src/components/LanguageSelector`
+
+The LanguageSelector component implements a dropdown menu to set the applications language. It updates the LocaleContext and therefore needs to be wrapped in `LangProvider`
 
 _Questions regarding LanguageSelector component: [@ImpyKid](https://github.com/ImpyKid), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
@@ -96,12 +120,16 @@ _Questions regarding LanguageSelector component: [@ImpyKid](https://github.com/I
 ## Layout
 `./src/components/Layout`
 
+Adds formatting to pages and wraps them with the background.
+
 _Questions regarding Layout component: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
 ## Loader
 `./src/components/Loader`
+
+Shows a loader spinner.
 
 _Questions regarding Loader component: [@cwsyth](https://github.com/cwsyth)_
 
@@ -110,12 +138,15 @@ _Questions regarding Loader component: [@cwsyth](https://github.com/cwsyth)_
 ## LoaderPage
 `./src/components/LoaderPage`
 
+Shows a page with a loader spinner.
+
 _Questions regarding LoaderPage component: [@cwsyth](https://github.com/cwsyth)_
 
 <br/><br/>
 
 ## Modal
 `./src/components/Modal`
+
 The Modal component is a customizable HTML dialog, that features a optional close body, and a custom body. It also features closing on pressing `Esc`. A polyfill is used to ensure compatibility with the testing environment and older browsers.
 
 _Questions regarding Footer component: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
@@ -124,6 +155,7 @@ _Questions regarding Footer component: [@MysterionAutotronic](https://github.com
 
 ## PasswordStrengthMeter
 `./src/components/PasswordStrengthMeter`
+
 The PasswordStrengthMeter component shows a password strength meter using [zxcvbn](https://www.npmjs.com/package/zxcvbn). It features the levels weak, fair, good and strong. It requires the **zxcvbn score** to be passed as a param.
 
 _Questions regarding Footer component: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
