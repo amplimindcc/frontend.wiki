@@ -1,0 +1,1 @@
+informations regarding the ci pipeline
