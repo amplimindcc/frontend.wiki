@@ -3,10 +3,12 @@
 
 <br/>
 
+### Index.scss
 Do not touch the `index.scss` or `index.css` file for simple css changes.
 
 <br/>
 
+### App.scss
 For global class based styling (not component based) use `App.scss`.
 
 Example class from `App.scss`:
