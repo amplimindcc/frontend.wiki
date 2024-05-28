@@ -1,12 +1,14 @@
 # App
 
 The App.tsx file serves as the main entry point for the application. It sets up the necessary providers and routes for the application, ensuring that different components are rendered based on the current URL path. It ensures that users and admins can navigate to different parts of the application securely and that the application is properly localized and authenticated.
-<br/><br/>
+
 Informations regarding [Wrappers](https://github.com/amplimindcc/frontend/wiki/Components#wrappers), [Providers](https://github.com/amplimindcc/frontend/wiki/Components#providers) and [Toaster]().
 
 <br/><br/>
 
 # Login
+`./src/pages/Login`
+
 ### Context Management
 The useAuthenticatedContext hook is utilized to manage the authentication state across the application. This context provides two values:
 * authenticated: Indicates if a user is currently authenticated. It is used for role based routing in the following section.
@@ -26,6 +28,8 @@ The handleSubmit function includes a try-catch block to handle login attempts an
 <br/><br/>
 
 # ProjectStart
+`./src/pages/ProjectStart`
+
 ### Submission Status
 Upon component mount, the useEffect hook triggers an asynchronous fetch for the submission status of the project. This status determines whether the project has expired, started, or is still in progress:
 * **expired && !isStarted**: Stay on page and render welcome container
