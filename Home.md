@@ -1,1 +1,1 @@
-Welcome to the frontend wiki!
+This wiki provides detailed information about the ....pages, testing of the frontend repository. This documentation aims to help contributors understand the project's architecture, setup, and best practices.
