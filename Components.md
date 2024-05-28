@@ -1,3 +1,13 @@
-# ContentWrapper
+# Wrappers
 
- A wrapper component for consistent styling and layout.
+`ContentWrapper.tsx`
+<br/>
+* for consistent styling and layout
+
+<br/>
+
+`UserAuthWrapper.tsx`
+<br/>
+* ensures user authentication
+* blocks and reroutes users to login page if not authenticated
+* reroutes admins to the admin page if trying to access user pages
