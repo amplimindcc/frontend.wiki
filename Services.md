@@ -35,6 +35,8 @@ The toast service is used to throw toast messages in any page. It uses the [reac
 - Toast messages stack, have a time to live and can be closed by clicking them or their respective close button
 - Toast messages time to live freezes when hovering them
 
+<br/>
+
 ## showToast
 The showToast function throws the actual toast.
 
@@ -47,6 +49,8 @@ The showToast function throws the actual toast.
 `message: string | JSX.Element`: Specifies the toasts body. This can either be a simple string or a custom JSX component.
 
 `ttl: number`: Specifies the time to live for the toast message in milliseconds.
+
+<br/>
 
 ## httpError
 The httpError function combines a HTTP status code as number with a custom message and returns the concatenated string.
