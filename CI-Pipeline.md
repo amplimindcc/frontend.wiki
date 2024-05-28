@@ -1,12 +1,14 @@
 # GitHub Action
 
-## Description
+# Description
 
 The CI pipeline runs on pushing on main and opening, reopening and updating pull requests on main.
 It compiles SCSS, uses Prettier to format the code, lints the code and runs all tests on the feature branch from which the pull request was opened.
 This ensures consistent CSS files, code formatting and code quality.
 
-## Steps
+<br/><br/>
+
+# Steps
 
 ### checkout repo
 
