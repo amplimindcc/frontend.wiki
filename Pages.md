@@ -22,3 +22,9 @@ The handleSubmit function includes a try-catch block to handle login attempts an
 * StatusCodes.TOO_MANY_REQUESTS: Displays an error toast indicating too many login attempts
 * Default: Handles other status codes with a generic error message
 * Catch Block: For Network errors 
+
+<br/><br/>
+
+# ProjectStart
+### Submission Status
+Upon component mount, the useEffect hook triggers an asynchronous fetch for the submission status of the project. This status determines whether the project has expired, started, or is still in progress.
