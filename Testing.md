@@ -111,7 +111,7 @@ export const handlers = [
 ];
 ```
 
-Override handler in ``Login.test.jsx``:
+Override handler in `.src/pages/Login/Login.test.jsx`:
 ```jsx
     test('unsuccessful login', async () => {
         server.use(
