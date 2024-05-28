@@ -29,12 +29,40 @@ _Questions regarding serviceHelper: [@cwsyth](https://github.com/cwsyth)_
 # Toast
 `./src/services/toast.ts`
 
+## Description
+The toast service is used to throw toast messages in any page. It uses the [react-toastify](https://www.npmjs.com/package/react-toastify) npm package.
+- The toast container is rendered at the same level as the router so any page or component can display toast messages
+- Toast messages stack, have a time to live and can be closed by clicking them or their respective close button
+- Toast messages time to live freezes when hovering them
+
+## showToast
+The showToast function throws the actual toast.
+
+### Params
+`type: ToastType`: Specifies the type of toast that should be rendered.
+- `INFO` shows a blue colored toast with in info icon.
+- `ERROR` throws a red toast with an exclamation mark icon.
+- `SUCCESS` throws a green toast with a checkmark icon.
+
+`message: string | JSX.Element`: Specifies the toasts body. This can either be a simple string or a custom JSX component.
+
+`ttl: number`: Specifies the time to live for the toast message in milliseconds.
+
+## httpError
+The httpError function combines a HTTP status code as number with a custom message and returns the concatenated string.
+
+_Questions regarding toastService: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
 <br/><br/>
 
 # Password
 `./src/services/passwordService.ts`
 
-_Questions regarding toastService: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+The passwordServices `check` function checks if the provided string meets the criteria to be used as a password. It returns a `PasswordStatus` object.
+- length: the password has to be 8 characters long
+- special character: the password has to contain at least one special character. This is checked with `/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]+/`
+
+_Questions regarding passwordService: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
