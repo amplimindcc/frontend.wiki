@@ -1,1 +1,1 @@
-This wiki provides detailed information about the ....pages, testing of the frontend repository. This documentation aims to help contributors understand the project's architecture, setup, and best practices.
+This wiki provides detailed information about the components, pages, services and testing of the frontend repository. This documentation aims to help contributors understand the project's architecture, setup, and best practices.
