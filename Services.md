@@ -22,6 +22,8 @@ const checkAdmin = async () => {
 ```
 In this case we augmented the `user.checkAdmin()` function by error handling with a `Toast` and extracting the needed response object in order to directly return it.
 
+_Questions regarding serviceHelper: _[@cwsyth](https://github.com/cwsyth)_
+
 <br/><br/>
 
 # Toast
@@ -31,6 +33,8 @@ In this case we augmented the `user.checkAdmin()` function by error handling wit
 
 # Password
 `./src/services/passwordService.ts`
+
+_Questions regarding toastService: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
