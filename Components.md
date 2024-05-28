@@ -26,3 +26,24 @@
 ### AdminAuthWrapper
 * ensures admin authentication
 * blocks and reroutes users to login page if not authenticated
+
+# Custom Components
+
+## Navigation
+
+## Footer
+
+## Error
+
+## Language Selector
+
+## Layout
+
+## Loader
+
+## LoaderPage
+
+## Modal
+
+## PasswordStrengthMeter
+
