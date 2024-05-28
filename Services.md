@@ -10,13 +10,13 @@ const checkAdmin = async () => {
         const res = await user.checkAdmin();
 
         if (res.ok) {
-            const { isAdmin } = await res.json();
-            return isAdmin;
+            const { isAdmin } = await res.json(); // process data
+            return isAdmin; // change return type
         }
     } catch (err) {
-        toast.showToast(ToastType.ERROR, 'Connection error. Try again later.');
+        toast.showToast(ToastType.ERROR, 'Connection error. Try again later.'); // display toast
     }
 
-    return null;
+    return null; // change return type
 };
 ```
