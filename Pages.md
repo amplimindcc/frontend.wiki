@@ -9,7 +9,7 @@ Informations regarding [Wrappers](https://github.com/amplimindcc/frontend/wiki/C
 # Login
 ### Context Management
 The useAuthenticatedContext hook is utilized to manage the authentication state across the application. This context provides two values:
-* authenticated: Indicates if a user is currently authenticated.
+* authenticated: Indicates if a user is currently authenticated. It is used for role based routing in the following section.
 * setAuthenticated: A function to update the authenticated state.
 
 ### Role-Based Routing
