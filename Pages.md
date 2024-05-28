@@ -76,24 +76,28 @@ _Questions regarding User page: [@MysterionAutotronic](https://github.com/Myster
 <br/><br/>
 
 ## Challenges
+`./src/pages/Admin/components/Challenges`
 
 _Questions regarding Challenges page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
 
 <br/><br/>
 
 ## Submissions
+`./src/pages/Admin/components/Submissions`
 
 _Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
 
 <br/><br/>
 
 # Commit
+`./src/pages/Commit`
 
 _Questions regarding Commit page: [@ImpyKid](https://github.com/ImpyKid)_
 
 <br/><br/>
 
 # Invite
+`./src/pages/Invite`
 
 _Questions regarding Invite page: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
@@ -101,25 +105,29 @@ _Questions regarding Invite page: [@cwsyth](https://github.com/cwsyth), [@Myster
 
 # Logout
 `./src/pages/Logout`
-This page is reached by clicking ones username in the [Navigation]() component. It provides a single **Logout** button that is used to end the current session by using SpringBoots default logout endpoint.
+
+This page is reached by clicking ones username in the [Navigation](https://github.com/amplimindcc/frontend/wiki/Components#navigation) component. It provides a single **Logout** button that is used to end the current session by using SpringBoots default logout endpoint.
 
 _Questions regarding Logout page: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
 # ProjectState
+`./src/pages/ProjectState`
 
 _Questions regarding ProjectState page: [@samuelhertrich](https://github.com/samuelhertrich)_
 
 <br/><br/>
 
 # ResetPassword
+`./src/pages/ResetPassword`
 
 _Questions regarding ResetPassword page: [@ImpyKid](https://github.com/ImpyKid), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
 # ResetPasswordRequest
+`./src/pages/ResetPasswordRequest`
 
 _Questions regarding ResetPasswordRequest page: [@ImpyKid](https://github.com/ImpyKid)_
 
