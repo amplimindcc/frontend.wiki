@@ -7,7 +7,7 @@ Example `serviceHelper.checkAdmin()`:
 ```javascript
 const checkAdmin = async () => {
     try {
-        const res = await user.checkAdmin();
+        const res = await user.checkAdmin(); // import and use user service function
 
         if (res.ok) {
             const { isAdmin } = await res.json(); // process data
