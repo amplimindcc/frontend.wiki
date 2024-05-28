@@ -42,3 +42,85 @@ Upon component mount, the useEffect hook triggers an asynchronous fetch for the 
 * **isStarted**: Route to commit page 
 
 _Questions regarding ProjectStart page: [@cwsyth](https://github.com/cwsyth), [@samuelhertrich](https://github.com/samuelhertrich)_
+
+<br/><br/>
+
+# Admin
+`./src/pages/Admin`
+
+## Welcome
+
+_Questions regarding Welcome page: [@samuelhertrich](https://github.com/samuelhertrich), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
+
+## Users
+`./src/pages/Admin/components/Users`
+The Users page displays the user management. It shows all existing users with their respective email address, status, admin status and their invite token expiration date in a AG Grid table and offers the functionality to reinvite users, delete them or add new users.
+
+### Adding users
+Adding a new user is achieved using the **_Add User_ form**. The new users email address in the input field is checked for validity using `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` and an [Error](https://github.com/amplimindcc/frontend/wiki/Components#Error) is displayed if the email is invalid. The admin checkbox is used to specify if the new user should be a contestant or an admin. Clicking the **Add User** button asks for confirmation and sends a request to the backend. As soon as the backend returns a success the new user received an email containing his personal invite link and is rendered in the table.
+
+### Deleting users
+Deleting a user with the **Delete** button requests the backend to delete the user after confirming the action(ConfirmationModal). When the backend returns success, the table is updated and the entry for the deleted user is no longer displayed.
+
+### Reinviting users
+A custom cell renderer for a **Reinvite** button is conditionally rendered when `canBeReinvited` from the API is true for the user. Clicking this button sends a new invitation email to the corresponding users email address.
+
+### ConfirmationModal
+`./src/pages/Admin/components/ConfirmationModal`
+The ConfirmationModal is shown whenever a user is added, deleted or reinvited. It features a close button, a message text and yes and no buttons. The message text is assembled based on the users email address, his admin status and the action performed on the user.
+
+_Questions regarding User page: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
+
+## Challenges
+
+_Questions regarding Challenges page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
+
+<br/><br/>
+
+## Submissions
+
+_Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
+
+<br/><br/>
+
+# Commit
+
+_Questions regarding Commit page: [@ImpyKid](https://github.com/ImpyKid)_
+
+<br/><br/>
+
+# Invite
+
+_Questions regarding Invite page: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
+
+# Logout
+`./src/pages/Logout`
+This page is reached by clicking ones username in the [Navigation]() component. It provides a single **Logout** button that is used to end the current session by using SpringBoots default logout endpoint.
+
+_Questions regarding Logout page: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
+
+# ProjectState
+
+_Questions regarding ProjectState page: [@samuelhertrich](https://github.com/samuelhertrich)_
+
+<br/><br/>
+
+# ResetPassword
+
+_Questions regarding ResetPassword page: [@ImpyKid](https://github.com/ImpyKid), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
+
+# ResetPasswordRequest
+
+_Questions regarding ResetPasswordRequest page: [@ImpyKid](https://github.com/ImpyKid)_
+
+<br/><br/>
