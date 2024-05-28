@@ -5,6 +5,8 @@ The App.tsx file serves as the main entry point for the application. It sets up 
 
 Informations regarding [Wrappers](https://github.com/amplimindcc/frontend/wiki/Components#wrappers), [Providers](https://github.com/amplimindcc/frontend/wiki/Components#providers) and [Toast](https://github.com/amplimindcc/frontend/wiki/Services#toast).
 
+_Questions regarding App component: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
 <br/><br/>
 
 # Login
@@ -26,6 +28,8 @@ The handleSubmit function includes a try-catch block to handle login attempts an
 * **Default**: Handles other status codes with a generic error message
 * **Catch Block**: For Network errors 
 
+_Questions regarding Login page: [@cwsyth](https://github.com/cwsyth)_
+
 <br/><br/>
 
 # ProjectStart
@@ -36,3 +40,5 @@ Upon component mount, the useEffect hook triggers an asynchronous fetch for the 
 * **expired && !isStarted**: Stay on page and render welcome container
 * **expired**: Display expired container
 * **isStarted**: Route to commit page 
+
+_Questions regarding ProjectStart page: [@cwsyth](https://github.com/cwsyth), [@samuelhertrich](https://github.com/samuelhertrich)_
