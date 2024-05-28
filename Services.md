@@ -1,1 +1,22 @@
-Informations regarding components
+# serviceHelper
+`./src/services/serviceHelper.ts`
+
+The serviceHelper is used in order to decrease redundancy in different pages/components and augment raw requests. We do not want to interfere with the minimalist request functions in the service files themselves to guarantee maximum customization. Therefore often occurring data processing logic, toast displays etc. (redundancy) will be defined inside the `serviceHelper`.
+
+Example `serviceHelper.checkAdmin()`:
+```javascript
+const checkAdmin = async () => {
+    try {
+        const res = await user.checkAdmin();
+
+        if (res.ok) {
+            const { isAdmin } = await res.json();
+            return isAdmin;
+        }
+    } catch (err) {
+        toast.showToast(ToastType.ERROR, 'Connection error. Try again later.');
+    }
+
+    return null;
+};
+```
