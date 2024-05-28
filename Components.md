@@ -3,11 +3,13 @@
 * context provider for the i18next locale and the AG Grid locale
 * makes the API call and sets the contexts initially
 * ensures consistent states across the site
+* every child component has access to the provided contexts
 
 ### AuthProvider
 * context provider for the authenticated context (=valid user) and authorized context (=valid admin)
 * makes the API call and sets the contexts initially
 * ensures consistent states across the site
+* every child component has access to the provided contexts
 
 <br/><br/>
 
