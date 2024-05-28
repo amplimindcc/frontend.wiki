@@ -19,7 +19,7 @@ Example class from `App.scss`:
     justify-content: center;
 }
 ```
-This center class can be used in every component/page (might override classes with same name) in order to center elements. This class could also be implemented as a component with its own scss file (e.g. `./src/components/Button`).
+This center class can be used in every component/page in order to center elements. This class could also be implemented as a component with its own scss file (e.g. `./src/components/Button`). Watch out for naming conventions and css priorities in any other scss files because it might override css classes with the same name (`.center`).
 
 <br/><br/>
 
