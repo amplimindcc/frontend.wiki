@@ -36,6 +36,8 @@ This center class can be used in every component/page in order to center element
 # Theme
 `./src/theme/theme.scss`
 
+The Theme.scss file is used to store SCSS variables like colors, fonts, font weights and component sizes.
+
 <br/><br/>
 
 Index
