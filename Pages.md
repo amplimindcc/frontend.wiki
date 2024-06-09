@@ -92,6 +92,47 @@ _Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edga
 # Commit
 `./src/pages/Commit`
 
+The Commit Page displays the project description and a form for submitting his submission.
+
+### Expiration Status
+
+Upon component mount, the useEffect hook triggers an asynchronous fetch for the submission status of the project. The status determines whether the project has expired, is already submitted or still in progress:
+
+* **expired**: Display expired container
+* **submissionStates is (SUBMITTED or REVIEWED)**: Redirection to [ProjectState](https://github.com/amplimindcc/frontend/wiki/Pages#projectstate)
+* **Other**: Render the commit form.
+
+### Fetch Project Information
+
+After getting the expiration status, the useEffect hook triggers also an asynchronous fetch for getting the project information. The response status codes are managed as follows:
+
+* **StatusCodes.OK**: Successful request containing the project details.
+* **StatusCodes.NOT_FOUND**: Displays an error toast indicating that no project is assigned to current user.
+* **StatusCodes.UNPROCESSABLE_ENTITY**: Displays an error toast indicating given email is not an email.
+* **Catch Block**: For Network errors.
+
+### Submission - Input Validation
+
+During submission and before sending the information to backend the given information will be checked. The following cases will add the missing input to a string containing the error message displayed via `Toast`:
+
+* **language input empty**: No input value for language.
+* **version input empty**: No input value for version.
+* **filePath input empty**: No file selected.
+* **filePath not ending with .zip**: No valid file selected.
+
+### Submission - Handling Commit
+
+The handleSubmit function includes a try-catch block to handle login attempts and displays the result inside the `Toaster`. The response status codes are managed as follows:
+
+* **StatusCodes.OK**: Successful request and navigates to [ProjectState](https://github.com/amplimindcc/frontend/wiki/Pages#projectstate) page.
+* **StatusCodes.FORBIDDEN**: Displays an error toast indicating a too large zip file or detection of a zip bomb.
+* **StatusCodes.CONFLICT**: Displays an error toast indicating an already submitted project.
+* **StatusCodes.GONE**: Displays an error toast indicating an expired submission.
+* **StatusCodes.UNPROCESSABLE_ENTITY**: Displays an error toast indicating a containing README.md file.
+* **StatusCodes.SERVICE_UNAVAILABLE**: Displays an error toast indicating a too large zip file.
+* **Default**: Handles other status codes with a generic error message
+* **Catch Block**: For Network errors.
+
 _Questions regarding Commit page: [@ImpyKid](https://github.com/ImpyKid)_
 
 <br/><br/>
@@ -124,6 +165,20 @@ _Questions regarding ProjectState page: [@samuelhertrich](https://github.com/sam
 # ResetPassword
 `./src/pages/ResetPassword`
 
+After getting a email with reset password hyperlink containing the token the user can set a new password. While input the new password, the requirements must be fullfilled (like special characters, length, etc.). The two input fields for password input have to be equal. About checking the strength of a password, please see [Password Service](https://github.com/amplimindcc/frontend/wiki/Services#password).
+
+### Handling Change Password
+
+The handleSubmit function includes a try-catch block to handle the password request and displays the result inside the `Toaster`. The response status codes are managed as follows:
+
+* **StatusCodes.OK**: Successful request and navigates to [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login) page.
+* **StatusCodes.BAD_REQUEST**: Displays an error toast indicating a not valid token.
+* **StatusCodes.FORBIDDEN**: Displays an error toast indicating a expired token.
+* **StatusCodes.CONFLICT**: Displays an error toast indicating an already used token.
+* **StatusCodes.PRECONDITION_FAILED**: Displays an error toast indicating a given password with not fulfilled requirements.
+* **Internal conflict with token**: Displays an error toast while setting new password.
+* **Catch Block**: For Network errors.
+
 _Questions regarding ResetPassword page: [@ImpyKid](https://github.com/ImpyKid), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
@@ -131,6 +186,13 @@ _Questions regarding ResetPassword page: [@ImpyKid](https://github.com/ImpyKid),
 # ResetPasswordRequest
 `./src/pages/ResetPasswordRequest`
 
-_Questions regarding ResetPasswordRequest page: [@ImpyKid](https://github.com/ImpyKid)_
+This page is reached in the [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login) page clicking on "forgot password?" (language may differ) hyperlink. It provides a input for submit the email address, a button for sumbit the request and a cancel button for redirect back to [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login).
 
-<br/><br/>
+### Handling Change Password Request
+
+The handleSubmit function includes a try-catch block to handle the password request and displays the result inside the `Toaster`. The response status codes are managed as follows:
+
+* **StatusCodes.OK**: Successful request and navigates to [Login](https://github.com/amplimindcc/frontend/wiki/Pages#login) page.
+* **StatusCodes.UNPROCESSABLE_ENTITY**: Displays an error toast indicating a not valid email address.
+* **StatusCodes.NOT_FOUND**: Displays an error toast indicating a not existant user.
+* **Catch Block**: For Network errors.
