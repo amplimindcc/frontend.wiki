@@ -115,7 +115,9 @@ _Questions regarding Logout page: [@MysterionAutotronic](https://github.com/Myst
 # ProjectState
 `./src/pages/ProjectState`
 
-_Questions regarding ProjectState page: [@samuelhertrich](https://github.com/samuelhertrich)_
+This page is displayed after the user has submitted his challenge. If the user is still in `INIT` or `IN_IMPLEMENTATION` state he will be redirected to the according pages. Otherwise he will be shown a message that his Project is in review or has been reviewed. If theres a linter result available, he will be shown a collapsible (`<summary`) with his linting result. This uses the `<code>` tag to use the Browsers default monospace font and the `<pre>` tag to display the linters result string from the backend with the correct formatting.
+
+_Questions regarding ProjectState page: [@samuelhertrich](https://github.com/samuelhertrich), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
