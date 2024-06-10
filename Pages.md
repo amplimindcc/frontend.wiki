@@ -200,3 +200,8 @@ The handleSubmit function includes a try-catch block to handle the password requ
 * **StatusCodes.UNPROCESSABLE_ENTITY**: Displays an error toast indicating a not valid email address.
 * **StatusCodes.NOT_FOUND**: Displays an error toast indicating a not existant user.
 * **Catch Block**: For Network errors.
+
+<br/><br/>
+
+# Invite
+On page load the provided token in the url is checked on validity. If the token is invalid the user will forwarded to the login page.
