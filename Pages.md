@@ -130,8 +130,9 @@ The handleSubmit function includes a try-catch block to handle login attempts an
 * **StatusCodes.FORBIDDEN**: Displays an error toast indicating a too large zip file or detection of a zip bomb.
 * **StatusCodes.CONFLICT**: Displays an error toast indicating an already submitted project.
 * **StatusCodes.GONE**: Displays an error toast indicating an expired submission.
+* **StatusCodes.REQUEST_TOO_LONG**: Displays an error toast indicating a too large zip file.
 * **StatusCodes.UNPROCESSABLE_ENTITY**: Displays an error toast indicating a containing README.md file.
-* **StatusCodes.SERVICE_UNAVAILABLE**: Displays an error toast indicating a too large zip file.
+* **StatusCodes.SERVICE_UNAVAILABLE**: Displays an error toast indicating there is a problem with the server configuration. This might occur due to the GitHub PAT token not being properly set in the backends GitHubApiClientConfig.kt.
 * **Default**: Handles other status codes with a generic error message
 * **Catch Block**: For Network errors.
 
