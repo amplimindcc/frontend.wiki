@@ -162,3 +162,12 @@ _Questions regarding Footer component: [@MysterionAutotronic](https://github.com
 
 <br/><br/>
 
+## LocalizedFileInput
+`./src/pages/Commit/components/`
+
+The localized file input component is a custom HTML `<input type="file" />` component that supports dynamic localization with i18next. It features a `onChange` prop that takes the usual `onChange()` callback and a `accept` prop that is used as in `<input type="file" accept="file_type" />` to specify the file type.
+
+_Questions regarding Footer component: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
+
