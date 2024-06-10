@@ -93,6 +93,7 @@ _Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edga
 `./src/pages/Commit`
 
 The Commit Page displays the project description and a form for submitting his submission.
+It uses the custom form components [LocalizedFileInput](https://github.com/amplimindcc/frontend/wiki/Components#LocalizedFileInput) and [Error](https://github.com/amplimindcc/frontend/wiki/Components#Error)
 
 ### Expiration Status
 
