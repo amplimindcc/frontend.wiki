@@ -120,6 +120,8 @@ During submission and before sending the information to backend the given inform
 * **filePath input empty**: No file selected.
 * **filePath not ending with .zip**: No valid file selected.
 
+The file upload form field has its own custom errors. Note that these use a `key` consisting of the `locale` context and a unique string. This is done so every key is unique and React is forced to refresh all form error messages on language change. 
+
 ### Submission - Handling Commit
 
 The handleSubmit function includes a try-catch block to handle login attempts and displays the result inside the `Toaster`. The response status codes are managed as follows:
@@ -133,7 +135,7 @@ The handleSubmit function includes a try-catch block to handle login attempts an
 * **Default**: Handles other status codes with a generic error message
 * **Catch Block**: For Network errors.
 
-_Questions regarding Commit page: [@ImpyKid](https://github.com/ImpyKid)_
+_Questions regarding Commit page: [@ImpyKid](https://github.com/ImpyKid), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
