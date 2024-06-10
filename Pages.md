@@ -127,7 +127,7 @@ The file upload form field has its own custom errors. Note that these use a `key
 The handleSubmit function includes a try-catch block to handle login attempts and displays the result inside the `Toaster`. The response status codes are managed as follows:
 
 * **StatusCodes.OK**: Successful request and navigates to [ProjectState](https://github.com/amplimindcc/frontend/wiki/Pages#projectstate) page.
-* **StatusCodes.FORBIDDEN**: Displays an error toast indicating a too large zip file or detection of a zip bomb.
+* **StatusCodes.FORBIDDEN**: Displays an error toast indicating a zip file that is too large when decompressed or detection of a zip bomb.
 * **StatusCodes.CONFLICT**: Displays an error toast indicating an already submitted project.
 * **StatusCodes.GONE**: Displays an error toast indicating an expired submission.
 * **StatusCodes.REQUEST_TOO_LONG**: Displays an error toast indicating a too large zip file.
