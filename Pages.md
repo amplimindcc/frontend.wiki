@@ -77,6 +77,9 @@ _Questions regarding User page: [@MysterionAutotronic](https://github.com/Myster
 
 ## Challenges
 `./src/pages/Admin/components/Challenges`
+The Challenges Page contains all the exercises that are deployed to the users. It shows the id, description and title of the challenge. It offers the functionality to set a challenge active or delete a challenge.
+
+###Adding challenges
 
 _Questions regarding Challenges page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
 
