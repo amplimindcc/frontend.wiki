@@ -80,7 +80,7 @@ _Questions regarding User page: [@MysterionAutotronic](https://github.com/Myster
 The Challenges Page contains all the exercises that are deployed to the users. It shows the id, description and title of the challenge. It offers the functionality to set a challenge active or delete a challenge.
 
 ### Adding challenges
-Challenges can be added by 
+Challenges can be added by using the **_Add Challenge_ form**. The title can be added in an input field. The description can be edited inside a markdown editor. After checking whether the title or description are not empty the the **_Add Challenge_ button** becomes enabled and the challenge can be added to the challenge pool.
 
 _Questions regarding Challenges page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
 
