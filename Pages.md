@@ -203,6 +203,8 @@ The handleSubmit function includes a try-catch block to handle the password requ
 * **StatusCodes.NOT_FOUND**: Displays an error toast indicating a not existant user.
 * **Catch Block**: For Network errors.
 
+_Questions regarding ResetPassword page: [@ImpyKid](https://github.com/ImpyKid)
+
 <br/><br/>
 
 # Invite
