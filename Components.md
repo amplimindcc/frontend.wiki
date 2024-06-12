@@ -180,7 +180,7 @@ The editor used inside `Challenges.tsx` is TinyMCE. In this case it is the selfh
 
 # Hooks
 
-## useInterval
+### useInterval
 This is a custom hook similar to the [experimental react `useInterval()` hook](https://usehooks.com/useinterval). It is used like a useEffect, requires a callback function and a number (**delay** in milliseconds) as well as an _optional_ **pause** state as params. The callback function provided is executed every **delay** milliseconds as long as the **pause** state is false.
 
 _Questions regarding useInterval hook: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
