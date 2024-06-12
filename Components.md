@@ -171,3 +171,11 @@ _Questions regarding Footer component: [@MysterionAutotronic](https://github.com
 
 <br/><br/>
 
+# Hooks
+
+## useInterval hook
+This is a custom hook similar to the [experimental react `useInterval()` hook](https://usehooks.com/useinterval). It is used like a useEffect, requires a callback function and a number (**delay** in milliseconds) as params. The callback function provided is executed every **delay** milliseconds.
+
+_Questions regarding useInterval hook: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
