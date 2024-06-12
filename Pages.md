@@ -150,13 +150,6 @@ _Questions regarding Commit page: [@ImpyKid](https://github.com/ImpyKid), [@Myst
 
 <br/><br/>
 
-# Invite
-`./src/pages/Invite`
-
-_Questions regarding Invite page: [@cwsyth](https://github.com/cwsyth), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
-
-<br/><br/>
-
 # Logout
 `./src/pages/Logout`
 
@@ -213,6 +206,7 @@ The handleSubmit function includes a try-catch block to handle the password requ
 <br/><br/>
 
 # Invite
+`./src/pages/Invite`
 On page load the provided token in the url is checked on validity. If the token is invalid the user will forwarded to the login page. On successful register the user will be forwarded to the project start page.
 
 _Questions regarding Invite component: [@cwsyth](https://github.com/cwsyth)_
