@@ -80,21 +80,21 @@ _Questions regarding User page: [@MysterionAutotronic](https://github.com/Myster
 The challenges page contains all the exercises that are deployed to the users. It shows the id, description and title of the challenge. It offers the functionality to set a challenge active or delete a challenge.
 
 ### Adding challenges
-Challenges can be added by using the **_Add Challenge_ form**. The title can be added in an input field. The description can be edited inside a markdown editor. After checking whether the title or description are not empty the the **_Add Challenge_ button** becomes enabled and the challenge can be added to the challenge pool as initially inactive.
+Challenges can be added by using the **_Add Challenge_ form**. The title can be added in an input field. The description can be edited inside a [TinyCME](https://www.tiny.cloud/tinymce/) instance. After checking whether the title or description are not empty the the **_Add Challenge_ button** becomes enabled and the challenge can be added to the challenge pool as initially inactive.
 
 ### Deleting challenges
 Deleting a challenge with the **Delete** button requests the backend to delete the user. When the backend returns success, the table is updated and the entry for the deleted challenge is no longer displayed.
 
-_Questions regarding Challenges page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
+_Questions regarding Challenges page: [@Edgarianom1212](https://github.com/Edgarianom1212), [@cwsyth](https://github.com/cwsyth)_
 
 <br/><br/>
 
 ## Submissions
 `./src/pages/Admin/components/Submissions`
 
-The submission page contains all the submissions that are made or initialized by the users. It shows the email of the user alongside the result, state, turn-in-date, expiration-date and ID. The result leads to the github repoistory of the user and is only visible if the state of the submission is set to _SUBMITTED_. If the state is set to _SUBMITTED_ the admin can set the the state to _REVIEWED_.
+The submission page contains all the submissions that are made or initialized by the users. It shows the email of the user alongside the result, state, turn-in-date, expiration-date and ID. The result leads to the github repository of the user and is only visible if the state of the submission is set to _SUBMITTED_. If the state is set to _SUBMITTED_ the admin can set the the state to _REVIEWED_. It uses the [useInterval()](https://github.com/amplimindcc/frontend/wiki/Components#useInterval) hook for polling.
 
-_Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edgarianom1212)_
+_Questions regarding Submissions page: [@Edgarianom1212](https://github.com/Edgarianom1212), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
 
@@ -215,4 +215,4 @@ The handleSubmit function includes a try-catch block to handle the password requ
 # Invite
 On page load the provided token in the url is checked on validity. If the token is invalid the user will forwarded to the login page. On successful register the user will be forwarded to the project start page.
 
-_Questions regarding Invite component: [@cwsyth](https://github.com/cwsyth))_
+_Questions regarding Invite component: [@cwsyth](https://github.com/cwsyth)_
