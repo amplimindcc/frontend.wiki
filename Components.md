@@ -176,7 +176,7 @@ _Questions regarding Footer component: [@MysterionAutotronic](https://github.com
 
 The editor used inside `Challenges.tsx` is TinyMCE. In this case it is the selfhosted version which has been setup according to the [docs](https://www.tiny.cloud/docs/tinymce/latest/react-pm-host/). Furthermore the `postinstall.js` script has been added to the `npm run dev` and `npm run build` commands in order ensure an editor copy exists for every development environment since it was ignored in `.gitignore`.
 
-_Questions regarding Editor: [@cwsyth](https://github.com/cwsyth)
+_Questions regarding Editor: [@cwsyth](https://github.com/cwsyth)_
 
 <br/><br/>
 
