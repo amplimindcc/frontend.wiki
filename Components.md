@@ -163,11 +163,18 @@ _Questions regarding Footer component: [@MysterionAutotronic](https://github.com
 <br/><br/>
 
 ## LocalizedFileInput
-`./src/pages/Commit/components/`
+`./src/pages/Commit/components`
 
 The localized file input component is a custom HTML `<input type="file" />` component that supports dynamic localization with i18next. It features a `onChange` prop that takes the usual `onChange()` callback, an `accept` prop that is used as in `<input type="file" accept="file_type" />` to specify the file type and a `id` prop that is used as in `<input type="file" id="id" />` to pass a **REQUIRED** and **UNIQUE** CSS id.
 
 _Questions regarding Footer component: [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
+
+<br/><br/>
+
+# Challenges
+`./src/pages/Admin/components/Challenges`
+
+The editor used inside `Challenges.tsx` is TinyMCE. In this case it is the selfhosted version which has been setup according to the [docs](https://www.tiny.cloud/docs/tinymce/latest/react-pm-host/). Furthermore the `postinstall.js` script has been added to the `npm run dev` and `npm run build` commands in order ensure the copy exists for every development environment since it was ignored in `gitignore`.
 
 <br/><br/>
 
