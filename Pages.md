@@ -51,6 +51,7 @@ _Questions regarding ProjectStart page: [@cwsyth](https://github.com/cwsyth), [@
 ## Welcome
 `./src/pages/Admin/components/AdminWelcome`
 The Admin Welcome Page greets administrators with a personalized message confirming their login status and displaying their email address to ensure each admin has a clear and personalized confirmation of their successful login.
+
 _Questions regarding Welcome page: [@samuelhertrich](https://github.com/samuelhertrich), [@MysterionAutotronic](https://github.com/MysterionAutotronic)_
 
 <br/><br/>
